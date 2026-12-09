@@ -1,0 +1,57 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/GameState.gd" id="2_gs"]
+[ext_resource type="Script" path="res://scripts/ProceduralAudio.gd" id="3_audio"]
+[ext_resource type="Script" path="res://scripts/WeatherSystem.gd" id="4_weather"]
+[ext_resource type="Script" path="res://scripts/WorldRenderer.gd" id="5_world"]
+[ext_resource type="Script" path="res://scripts/BuildingSystem.gd" id="6_build"]
+[ext_resource type="Script" path="res://scripts/VFXPool.gd" id="7_vfx"]
+[ext_resource type="Script" path="res://scripts/EnemyManager.gd" id="8_enemy"]
+[ext_resource type="Script" path="res://scripts/WildlifeManager.gd" id="9_wildlife"]
+[ext_resource type="Script" path="res://scripts/HUD.gd" id="10_hud"]
+
+[sub_resource type="Environment" id="Environment_glow"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.18
+glow_blend_mode = 0
+glow_hdr_threshold = 1.08
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_glow")
+
+[node name="GameState" type="Node" parent="."]
+script = ExtResource("2_gs")
+
+[node name="ProceduralAudio" type="Node" parent="."]
+script = ExtResource("3_audio")
+
+[node name="WeatherSystem" type="Node" parent="."]
+script = ExtResource("4_weather")
+
+[node name="WorldRenderer" type="Node2D" parent="."]
+script = ExtResource("5_world")
+
+[node name="BuildingSystem" type="Node2D" parent="."]
+script = ExtResource("6_build")
+
+[node name="VFXPool" type="Node2D" parent="."]
+script = ExtResource("7_vfx")
+
+[node name="EnemyManager" type="Node" parent="."]
+script = ExtResource("8_enemy")
+
+[node name="WildlifeManager" type="Node" parent="."]
+script = ExtResource("9_wildlife")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("10_hud")
